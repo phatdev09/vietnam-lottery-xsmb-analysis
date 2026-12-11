@@ -1,0 +1,4947 @@
+{
+  "schema_version": "1.0",
+  "model_version": "xsmb-engine-1.0.0",
+  "generated_at": "2026-12-12T00:23:49+07:00",
+  "based_on_draw_date": "2026-12-10",
+  "target_draw_date": "2026-12-11",
+  "target_date_estimated": true,
+  "baseline": {
+    "probability": 0.237657,
+    "percent": 23.766,
+    "formula": "1 - (99/100)^27",
+    "prize_slots": 27,
+    "description_vi": "Xác suất lý thuyết để một số bất kỳ xuất hiện ít nhất một lần trong 27 giải, nếu mọi kết quả độc lập và đồng khả năng."
+  },
+  "summary": {
+    "top10": [
+      {
+        "num": "04",
+        "probability": 0.35,
+        "percent": 35.0
+      },
+      {
+        "num": "34",
+        "probability": 0.33,
+        "percent": 33.0
+      },
+      {
+        "num": "75",
+        "probability": 0.33,
+        "percent": 33.0
+      },
+      {
+        "num": "14",
+        "probability": 0.32,
+        "percent": 32.0
+      },
+      {
+        "num": "24",
+        "probability": 0.32,
+        "percent": 32.0
+      }
+    ],
+    "mean_probability": 0.2376,
+    "max_probability": 0.35,
+    "min_probability": 0.12,
+    "expected_hits": 23.76
+  },
+  "metrics": {
+    "method": "expanding_window_walk_forward",
+    "baseline_probability": 0.23765728565289646,
+    "baseline_formula": "1 - (99/100)^27",
+    "train_draws_initial": 5500,
+    "eval_draws": 499,
+    "eval_rows": 49900,
+    "retrain_every": 50,
+    "folds": 10,
+    "selection": {
+      "draws": 299,
+      "rows": 29900,
+      "calibrated_logloss": 0.54923327147202,
+      "calibrated_brier": 0.1815697522240738
+    },
+    "holdout": {
+      "draws": 200,
+      "rows": 20000,
+      "period": [
+        "2026-05-24",
+        "2026-12-09"
+      ]
+    },
+    "baseline_holdout": {
+      "logloss": 0.5482976806278617,
+      "brier": 0.18114624328164605,
+      "precision_at_10": 2.376
+    },
+    "ensembles": {
+      "raw_holdout": {
+        "logloss": 0.5483894821058533,
+        "brier": 0.18117933111980192
+      },
+      "calibrated_holdout": {
+        "logloss": 0.5483894821058533,
+        "brier": 0.18117933111980192,
+        "ece": 0.009299218916827482,
+        "precision_at_10": 2.4
+      },
+      "calibrated_selection": {
+        "logloss": 0.54923327147202,
+        "brier": 0.1815697522240738
+      }
+    },
+    "per_model_holdout": {
+      "logistic": {
+        "logloss": 0.5487520102344633,
+        "brier": 0.18131444486080295,
+        "precision_at_10": 2.415
+      },
+      "random_forest": {
+        "logloss": 0.54842302539183,
+        "brier": 0.18119239425783726,
+        "precision_at_10": 2.295
+      },
+      "boosting": {
+        "logloss": 0.5486935676164776,
+        "brier": 0.18128969672088502,
+        "precision_at_10": 2.405
+      },
+      "deep_sequence": {
+        "logloss": 0.5485234163221502,
+        "brier": 0.1812285629674219,
+        "precision_at_10": 2.375
+      }
+    },
+    "calibration": {
+      "requested": "auto",
+      "candidates": {
+        "none": {
+          "logloss": 0.5488742909694595,
+          "brier": 0.18140923667064335
+        },
+        "platt": {
+          "logloss": 0.5488712709262863,
+          "brier": 0.18140806571121867
+        },
+        "isotonic": {
+          "logloss": 0.5490082572857089,
+          "brier": 0.18145959214510207
+        }
+      },
+      "selected": "none",
+      "selection_logloss": 0.5488742909694595,
+      "fit_rows": 29900
+    },
+    "ensemble": {
+      "strategy": "blend",
+      "weights": {
+        "logistic": 0.24034,
+        "random_forest": 0.260785,
+        "boosting": 0.242664,
+        "deep_sequence": 0.256212
+      }
+    },
+    "holdout_rows": 20000,
+    "holdout_draws": 200,
+    "warnings": [],
+    "folds_detail": [
+      {
+        "block": 1,
+        "train_draws": 5500,
+        "test_draws": [
+          "2025-07-25",
+          "2025-09-12"
+        ],
+        "train_rows": 544000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 2,
+        "train_draws": 5550,
+        "test_draws": [
+          "2025-09-13",
+          "2025-11-01"
+        ],
+        "train_rows": 549000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 3,
+        "train_draws": 5600,
+        "test_draws": [
+          "2025-11-02",
+          "2025-12-21"
+        ],
+        "train_rows": 554000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 4,
+        "train_draws": 5650,
+        "test_draws": [
+          "2025-12-22",
+          "2026-02-09"
+        ],
+        "train_rows": 559000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 5,
+        "train_draws": 5700,
+        "test_draws": [
+          "2026-02-10",
+          "2026-04-04"
+        ],
+        "train_rows": 564000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 6,
+        "train_draws": 5750,
+        "test_draws": [
+          "2026-04-05",
+          "2026-05-24"
+        ],
+        "train_rows": 569000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 7,
+        "train_draws": 5800,
+        "test_draws": [
+          "2026-05-25",
+          "2026-07-13"
+        ],
+        "train_rows": 574000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 8,
+        "train_draws": 5850,
+        "test_draws": [
+          "2026-07-14",
+          "2026-09-01"
+        ],
+        "train_rows": 579000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 9,
+        "train_draws": 5900,
+        "test_draws": [
+          "2026-09-02",
+          "2026-10-21"
+        ],
+        "train_rows": 584000,
+        "test_rows": 5000,
+        "errors": []
+      },
+      {
+        "block": 10,
+        "train_draws": 5950,
+        "test_draws": [
+          "2026-10-22",
+          "2026-12-09"
+        ],
+        "train_rows": 589000,
+        "test_rows": 4900,
+        "errors": []
+      }
+    ]
+  },
+  "data": {
+    "draws_used": 6000,
+    "first_draw_date": "2010-04-11",
+    "last_draw_date": "2026-12-10",
+    "source": "cache:/storage/emulated/0/xsmb/backend_engine/data/cache/xsmb_source.csv",
+    "normalization": {
+      "source": "/storage/emulated/0/xsmb/backend_engine/data/cache/xsmb_source.csv",
+      "rows_read": 7640,
+      "rows_valid": 7640,
+      "rows_dropped": 0,
+      "duplicates_removed": 0,
+      "slots_missing": 0,
+      "invalid_values": 0,
+      "short_values_filled": 20493,
+      "detected_columns": {
+        "special": "special",
+        "prize1": "prize1",
+        "prize2_1": "prize2_1",
+        "prize2_2": "prize2_2",
+        "prize3_1": "prize3_1",
+        "prize3_2": "prize3_2",
+        "prize3_3": "prize3_3",
+        "prize3_4": "prize3_4",
+        "prize3_5": "prize3_5",
+        "prize3_6": "prize3_6",
+        "prize4_1": "prize4_1",
+        "prize4_2": "prize4_2",
+        "prize4_3": "prize4_3",
+        "prize4_4": "prize4_4",
+        "prize5_1": "prize5_1",
+        "prize5_2": "prize5_2",
+        "prize5_3": "prize5_3",
+        "prize5_4": "prize5_4",
+        "prize5_5": "prize5_5",
+        "prize5_6": "prize5_6",
+        "prize6_1": "prize6_1",
+        "prize6_2": "prize6_2",
+        "prize6_3": "prize6_3",
+        "prize7_1": "prize7_1",
+        "prize7_2": "prize7_2",
+        "prize7_3": "prize7_3",
+        "prize7_4": "prize7_4"
+      },
+      "first_draw_date": "2005-10-01",
+      "last_draw_date": "2026-12-10",
+      "downloaded_from": "https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb.csv",
+      "warnings": [
+        "Loaded raw data from the local cache."
+      ],
+      "sample_errors": []
+    },
+    "hmm": {
+      "refits": 12,
+      "degenerate_refits": 0,
+      "last_log_likelihood": -0.4501997474419459,
+      "enabled": true
+    },
+    "weibull_shape": 1.2519
+  },
+  "models": {
+    "available": [
+      "logistic",
+      "random_forest",
+      "boosting",
+      "deep_sequence"
+    ],
+    "sequence_model_backend": "numpy_lag_logistic",
+    "feature_count": 30,
+    "feature_names": [
+      "count_t",
+      "hit_t",
+      "gap",
+      "freq_5",
+      "freq_10",
+      "freq_20",
+      "freq_50",
+      "freq_100",
+      "ewma_5",
+      "ewma_20",
+      "ewma_100",
+      "ewma_count_20",
+      "bayes_100",
+      "hazard_geo",
+      "hazard_weibull",
+      "mean_gap",
+      "completed_gaps",
+      "markov_next_hit",
+      "hmm_hot",
+      "hmm_next_hit",
+      "hits_last_100",
+      "target_weekday",
+      "target_month",
+      "target_dom",
+      "target_dow_sin",
+      "target_dow_cos",
+      "days_since_prev",
+      "target_is_weekend",
+      "unit_freq_20",
+      "tens_freq_20"
+    ],
+    "feature_labels_vi": {
+      "count_t": "Số lần xuất hiện trong kỳ",
+      "hit_t": "Có về trong kỳ hiện tại",
+      "gap": "Độ gan hiện tại (kỳ chưa về)",
+      "freq_5": "Tần suất 5 kỳ",
+      "freq_10": "Tần suất 10 kỳ",
+      "freq_20": "Tần suất 20 kỳ",
+      "freq_50": "Tần suất 50 kỳ",
+      "freq_100": "Tần suất 100 kỳ",
+      "ewma_5": "EWMA 5 kỳ",
+      "ewma_20": "EWMA 20 kỳ",
+      "ewma_100": "EWMA 100 kỳ",
+      "ewma_count_20": "EWMA số lần về (20 kỳ)",
+      "bayes_100": "Bayes làm mượt (100 kỳ)",
+      "hazard_geo": "Hazard hình học",
+      "hazard_weibull": "Hazard Weibull",
+      "mean_gap": "Độ gan trung bình",
+      "completed_gaps": "Số chu kỳ gan đã hoàn tất",
+      "markov_next_hit": "Chuỗi Markov (kỳ kế)",
+      "hmm_hot": "HMM: xác suất trạng thái nóng",
+      "hmm_next_hit": "HMM: xác suất về kỳ kế",
+      "hits_last_100": "Số lần về trong 100 kỳ",
+      "target_weekday": "Thứ của kỳ mục tiêu",
+      "target_month": "Tháng của kỳ mục tiêu",
+      "target_dom": "Ngày trong tháng mục tiêu",
+      "target_dow_sin": "Chu kỳ thứ (sin)",
+      "target_dow_cos": "Chu kỳ thứ (cos)",
+      "days_since_prev": "Số ngày từ kỳ trước",
+      "target_is_weekend": "Kỳ mục tiêu là cuối tuần",
+      "unit_freq_20": "Tần suất nhóm đuôi (20 kỳ)",
+      "tens_freq_20": "Tần suất nhóm đầu (20 kỳ)"
+    },
+    "base_backends": [
+      {
+        "name": "logistic",
+        "backend": "numpy"
+      },
+      {
+        "name": "random_forest",
+        "backend": "numpy"
+      },
+      {
+        "name": "boosting",
+        "backend": "numpy"
+      }
+    ],
+    "ensemble": {
+      "strategy": "blend",
+      "weights": {
+        "logistic": 0.24034,
+        "random_forest": 0.260785,
+        "boosting": 0.242664,
+        "deep_sequence": 0.256212
+      }
+    },
+    "calibration": {
+      "method": "none"
+    }
+  },
+  "explanations": {
+    "method": "occlusion_single_feature_shap",
+    "baseline_probability": 0.238787,
+    "mean_abs_impact": {
+      "target_month": 0.001453,
+      "completed_gaps": 0.001202,
+      "hmm_hot": 0.001087,
+      "ewma_count_20": 0.000945,
+      "hazard_weibull": 0.000943,
+      "unit_freq_20": 0.000877,
+      "target_dow_cos": 0.000833,
+      "ewma_20": 0.000831,
+      "ewma_5": 0.00081,
+      "bayes_100": 0.000766,
+      "tens_freq_20": 0.000762,
+      "target_dom": 0.000727
+    }
+  },
+  "warnings": [
+    "Loaded raw data from the local cache."
+  ],
+  "disclaimer": {
+    "statistical_only": true,
+    "vi": "Kết quả xổ số là các sự kiện ngẫu nhiên độc lập. Các xác suất trong ứng dụng chỉ mang tính tham chiếu thống kê từ dữ liệu lịch sử, không đảm bảo trúng thưởng và không phải lời khuyên đầu tư. Hãy chơi có trách nhiệm.",
+    "en": "Lottery draws are independent random events. Probabilities shown here are statistical references derived from historical data. They do not guarantee any outcome and are not financial advice. Play responsibly.",
+    "reminder_vi": "Chỉ tham khảo thống kê – không có mô hình nào đảm bảo kết quả xổ số."
+  },
+  "predictions": [
+    {
+      "num": "04",
+      "rank": 1,
+      "probability": 0.35,
+      "percent": 35.0,
+      "score": 74.9,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.571622,
+      "freq_100": 0.35,
+      "bayes_100": 0.331276,
+      "hazard_geo": 0.244645,
+      "hazard_weibull": 0.145223,
+      "markov_next_hit": 0.248793,
+      "hmm_hot": 0.419099,
+      "hmm_next_hit": 0.257795,
+      "mean_gap": 3.088,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.005976,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.419099,
+          "impact": 0.005976,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.742463,
+          "impact": -0.002765,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_10",
+          "label": "Tần suất 10 kỳ",
+          "value": 0.7,
+          "impact": -0.002369,
+          "direction": "down"
+        }
+      ],
+      "is_top10": true
+    },
+    {
+      "num": "34",
+      "rank": 2,
+      "probability": 0.33,
+      "percent": 33.0,
+      "score": 71.4,
+      "gap": 6,
+      "count_last_draw": 0,
+      "ewma_20": 0.182405,
+      "freq_100": 0.33,
+      "bayes_100": 0.31461,
+      "hazard_geo": 0.231589,
+      "hazard_weibull": 0.25461,
+      "markov_next_hit": 0.220457,
+      "hmm_hot": 0.091137,
+      "hmm_next_hit": 0.207396,
+      "mean_gap": 3.318,
+      "top_shap_feature": "freq_20",
+      "top_shap_feature_label": "Tần suất 20 kỳ",
+      "shap_impact": 0.003021,
+      "explanations": [
+        {
+          "feature": "freq_20",
+          "label": "Tần suất 20 kỳ",
+          "value": 0.2,
+          "impact": 0.003021,
+          "direction": "up"
+        },
+        {
+          "feature": "target_dom",
+          "label": "Ngày trong tháng mục tiêu",
+          "value": 0.333333,
+          "impact": 0.002825,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.182405,
+          "impact": -0.002712,
+          "direction": "down"
+        }
+      ],
+      "is_top10": true
+    },
+    {
+      "num": "75",
+      "rank": 3,
+      "probability": 0.33,
+      "percent": 33.0,
+      "score": 71.4,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.328717,
+      "freq_100": 0.33,
+      "bayes_100": 0.31461,
+      "hazard_geo": 0.24614,
+      "hazard_weibull": 0.146249,
+      "markov_next_hit": 0.244571,
+      "hmm_hot": 0.264249,
+      "hmm_next_hit": 0.261792,
+      "mean_gap": 3.063,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": -0.003522,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.298445,
+          "impact": -0.003522,
+          "direction": "down"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.31461,
+          "impact": -0.002447,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.146249,
+          "impact": 0.00203,
+          "direction": "up"
+        }
+      ],
+      "is_top10": true
+    },
+    {
+      "num": "14",
+      "rank": 4,
+      "probability": 0.32,
+      "percent": 32.0,
+      "score": 69.5,
+      "gap": 8,
+      "count_last_draw": 0,
+      "ewma_20": 0.20741,
+      "freq_100": 0.32,
+      "bayes_100": 0.306276,
+      "hazard_geo": 0.241312,
+      "hazard_weibull": 0.281815,
+      "markov_next_hit": 0.22967,
+      "hmm_hot": 0.093821,
+      "hmm_next_hit": 0.24066,
+      "mean_gap": 3.144,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.005752,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.005752,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_50",
+          "label": "Tần suất 50 kỳ",
+          "value": 0.36,
+          "impact": -0.002633,
+          "direction": "down"
+        },
+        {
+          "feature": "target_dom",
+          "label": "Ngày trong tháng mục tiêu",
+          "value": 0.333333,
+          "impact": 0.002585,
+          "direction": "up"
+        }
+      ],
+      "is_top10": true
+    },
+    {
+      "num": "24",
+      "rank": 5,
+      "probability": 0.32,
+      "percent": 32.0,
+      "score": 69.5,
+      "gap": 0,
+      "count_last_draw": 2,
+      "ewma_20": 0.306414,
+      "freq_100": 0.32,
+      "bayes_100": 0.306276,
+      "hazard_geo": 0.242652,
+      "hazard_weibull": 0.143855,
+      "markov_next_hit": 0.241919,
+      "hmm_hot": 0.301886,
+      "hmm_next_hit": 0.251036,
+      "mean_gap": 3.121,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.005051,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.301886,
+          "impact": 0.005051,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.003424,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.558347,
+          "impact": 0.002595,
+          "direction": "up"
+        }
+      ],
+      "is_top10": true
+    },
+    {
+      "num": "48",
+      "rank": 6,
+      "probability": 0.32,
+      "percent": 32.0,
+      "score": 69.5,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.271292,
+      "freq_100": 0.32,
+      "bayes_100": 0.306276,
+      "hazard_geo": 0.240447,
+      "hazard_weibull": 0.23156,
+      "markov_next_hit": 0.241793,
+      "hmm_hot": 0.114491,
+      "hmm_next_hit": 0.227903,
+      "mean_gap": 3.159,
+      "top_shap_feature": "unit_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đuôi (20 kỳ)",
+      "shap_impact": 0.003499,
+      "explanations": [
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.088889,
+          "impact": 0.003499,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.271292,
+          "impact": -0.002263,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_100",
+          "label": "Tần suất 100 kỳ",
+          "value": 0.32,
+          "impact": -0.001961,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "53",
+      "rank": 7,
+      "probability": 0.32,
+      "percent": 32.0,
+      "score": 69.5,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.319454,
+      "freq_100": 0.32,
+      "bayes_100": 0.306276,
+      "hazard_geo": 0.229109,
+      "hazard_weibull": 0.203594,
+      "markov_next_hit": 0.246877,
+      "hmm_hot": 0.117365,
+      "hmm_next_hit": 0.2331,
+      "mean_gap": 3.365,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.003027,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.003027,
+          "direction": "down"
+        },
+        {
+          "feature": "hits_last_100",
+          "label": "Số lần về trong 100 kỳ",
+          "value": 32.0,
+          "impact": -0.00153,
+          "direction": "down"
+        },
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.364734,
+          "impact": 0.001338,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "06",
+      "rank": 8,
+      "probability": 0.3,
+      "percent": 30.0,
+      "score": 65.4,
+      "gap": 7,
+      "count_last_draw": 0,
+      "ewma_20": 0.156591,
+      "freq_100": 0.3,
+      "bayes_100": 0.28961,
+      "hazard_geo": 0.23329,
+      "hazard_weibull": 0.264682,
+      "markov_next_hit": 0.231283,
+      "hmm_hot": 0.081232,
+      "hmm_next_hit": 0.221381,
+      "mean_gap": 3.287,
+      "top_shap_feature": "ewma_count_20",
+      "top_shap_feature_label": "EWMA số lần về (20 kỳ)",
+      "shap_impact": 0.003605,
+      "explanations": [
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.177534,
+          "impact": 0.003605,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.156591,
+          "impact": -0.002227,
+          "direction": "down"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.28961,
+          "impact": -0.002191,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "63",
+      "rank": 9,
+      "probability": 0.3,
+      "percent": 30.0,
+      "score": 65.4,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.380853,
+      "freq_100": 0.3,
+      "bayes_100": 0.28961,
+      "hazard_geo": 0.239496,
+      "hazard_weibull": 0.141691,
+      "markov_next_hit": 0.249288,
+      "hmm_hot": 0.339256,
+      "hmm_next_hit": 0.265053,
+      "mean_gap": 3.175,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.006625,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.339256,
+          "impact": 0.006625,
+          "direction": "up"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.107407,
+          "impact": 0.002734,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_10",
+          "label": "Tần suất 10 kỳ",
+          "value": 0.4,
+          "impact": -0.002316,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "52",
+      "rank": 10,
+      "probability": 0.29,
+      "percent": 29.0,
+      "score": 63.19,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.254804,
+      "freq_100": 0.29,
+      "bayes_100": 0.281276,
+      "hazard_geo": 0.248465,
+      "hazard_weibull": 0.147846,
+      "markov_next_hit": 0.259033,
+      "hmm_hot": 0.25785,
+      "hmm_next_hit": 0.262748,
+      "mean_gap": 3.025,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": -0.003258,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.307873,
+          "impact": -0.003258,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": 0.002362,
+          "direction": "up"
+        },
+        {
+          "feature": "hit_t",
+          "label": "Có về trong kỳ hiện tại",
+          "value": 1.0,
+          "impact": 0.002151,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "70",
+      "rank": 11,
+      "probability": 0.29,
+      "percent": 29.0,
+      "score": 63.19,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.34932,
+      "freq_100": 0.29,
+      "bayes_100": 0.281276,
+      "hazard_geo": 0.242154,
+      "hazard_weibull": 0.143513,
+      "markov_next_hit": 0.257549,
+      "hmm_hot": 0.253998,
+      "hmm_next_hit": 0.235574,
+      "mean_gap": 3.13,
+      "top_shap_feature": "ewma_20",
+      "top_shap_feature_label": "EWMA 20 kỳ",
+      "shap_impact": -0.002602,
+      "explanations": [
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.34932,
+          "impact": -0.002602,
+          "direction": "down"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.282073,
+          "impact": -0.002504,
+          "direction": "down"
+        },
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.257549,
+          "impact": -0.002012,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "99",
+      "rank": 12,
+      "probability": 0.29,
+      "percent": 29.0,
+      "score": 63.19,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.202174,
+      "freq_100": 0.29,
+      "bayes_100": 0.281276,
+      "hazard_geo": 0.234044,
+      "hazard_weibull": 0.248332,
+      "markov_next_hit": 0.234343,
+      "hmm_hot": 0.131606,
+      "hmm_next_hit": 0.239551,
+      "mean_gap": 3.273,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.00284,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.00284,
+          "direction": "down"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.247081,
+          "impact": 0.002565,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_20",
+          "label": "Tần suất 20 kỳ",
+          "value": 0.3,
+          "impact": 0.001912,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "33",
+      "rank": 13,
+      "probability": 0.28,
+      "percent": 28.0,
+      "score": 60.88,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.309409,
+      "freq_100": 0.28,
+      "bayes_100": 0.272943,
+      "hazard_geo": 0.238334,
+      "hazard_weibull": 0.140894,
+      "markov_next_hit": 0.221857,
+      "hmm_hot": 0.226199,
+      "hmm_next_hit": 0.229688,
+      "mean_gap": 3.196,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.002328,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002328,
+          "direction": "down"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.266129,
+          "impact": 0.002193,
+          "direction": "up"
+        },
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.221857,
+          "impact": 0.002174,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "35",
+      "rank": 14,
+      "probability": 0.28,
+      "percent": 28.0,
+      "score": 60.88,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.22319,
+      "freq_100": 0.28,
+      "bayes_100": 0.272943,
+      "hazard_geo": 0.238081,
+      "hazard_weibull": 0.212475,
+      "markov_next_hit": 0.190421,
+      "hmm_hot": 0.117731,
+      "hmm_next_hit": 0.231123,
+      "mean_gap": 3.2,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.00387,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.00387,
+          "direction": "down"
+        },
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.190421,
+          "impact": 0.003034,
+          "direction": "up"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.272943,
+          "impact": -0.001718,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "37",
+      "rank": 15,
+      "probability": 0.28,
+      "percent": 28.0,
+      "score": 60.88,
+      "gap": 9,
+      "count_last_draw": 0,
+      "ewma_20": 0.099672,
+      "freq_100": 0.28,
+      "bayes_100": 0.272943,
+      "hazard_geo": 0.235697,
+      "hazard_weibull": 0.281474,
+      "markov_next_hit": 0.245108,
+      "hmm_hot": 0.107869,
+      "hmm_next_hit": 0.215867,
+      "mean_gap": 3.243,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.003777,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.003777,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.099672,
+          "impact": -0.002938,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.281474,
+          "impact": -0.002135,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "40",
+      "rank": 16,
+      "probability": 0.28,
+      "percent": 28.0,
+      "score": 60.88,
+      "gap": 4,
+      "count_last_draw": 0,
+      "ewma_20": 0.292501,
+      "freq_100": 0.28,
+      "bayes_100": 0.272943,
+      "hazard_geo": 0.238825,
+      "hazard_weibull": 0.242938,
+      "markov_next_hit": 0.240314,
+      "hmm_hot": 0.110217,
+      "hmm_next_hit": 0.22009,
+      "mean_gap": 3.187,
+      "top_shap_feature": "unit_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đuôi (20 kỳ)",
+      "shap_impact": 0.003066,
+      "explanations": [
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.088889,
+          "impact": 0.003066,
+          "direction": "up"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.272943,
+          "impact": -0.001946,
+          "direction": "down"
+        },
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.110217,
+          "impact": 0.001394,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "71",
+      "rank": 17,
+      "probability": 0.28,
+      "percent": 28.0,
+      "score": 60.88,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.387382,
+      "freq_100": 0.28,
+      "bayes_100": 0.272943,
+      "hazard_geo": 0.237337,
+      "hazard_weibull": 0.140211,
+      "markov_next_hit": 0.225598,
+      "hmm_hot": 0.274963,
+      "hmm_next_hit": 0.227747,
+      "mean_gap": 3.213,
+      "top_shap_feature": "markov_next_hit",
+      "top_shap_feature_label": "Chuỗi Markov (kỳ kế)",
+      "shap_impact": 0.00332,
+      "explanations": [
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.225598,
+          "impact": 0.00332,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_5",
+          "label": "Tần suất 5 kỳ",
+          "value": 0.6,
+          "impact": 0.002985,
+          "direction": "up"
+        },
+        {
+          "feature": "hit_t",
+          "label": "Có về trong kỳ hiện tại",
+          "value": 1.0,
+          "impact": 0.001964,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "79",
+      "rank": 18,
+      "probability": 0.28,
+      "percent": 28.0,
+      "score": 60.88,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.235856,
+      "freq_100": 0.28,
+      "bayes_100": 0.272943,
+      "hazard_geo": 0.245848,
+      "hazard_weibull": 0.195975,
+      "markov_next_hit": 0.231896,
+      "hmm_hot": 0.141539,
+      "hmm_next_hit": 0.263011,
+      "mean_gap": 3.068,
+      "top_shap_feature": "hmm_next_hit",
+      "top_shap_feature_label": "HMM: xác suất về kỳ kế",
+      "shap_impact": 0.002083,
+      "explanations": [
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.263011,
+          "impact": 0.002083,
+          "direction": "up"
+        },
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.067546,
+          "impact": 0.001843,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": 0.001472,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "96",
+      "rank": 19,
+      "probability": 0.28,
+      "percent": 28.0,
+      "score": 60.88,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.169478,
+      "freq_100": 0.28,
+      "bayes_100": 0.272943,
+      "hazard_geo": 0.238453,
+      "hazard_weibull": 0.229458,
+      "markov_next_hit": 0.238435,
+      "hmm_hot": 0.089788,
+      "hmm_next_hit": 0.234683,
+      "mean_gap": 3.194,
+      "top_shap_feature": "ewma_20",
+      "top_shap_feature_label": "EWMA 20 kỳ",
+      "shap_impact": -0.002042,
+      "explanations": [
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.169478,
+          "impact": -0.002042,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.185357,
+          "impact": 0.001697,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001203,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "26",
+      "rank": 20,
+      "probability": 0.27,
+      "percent": 27.0,
+      "score": 58.46,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.27015,
+      "freq_100": 0.27,
+      "bayes_100": 0.26461,
+      "hazard_geo": 0.239204,
+      "hazard_weibull": 0.190039,
+      "markov_next_hit": 0.205502,
+      "hmm_hot": 0.193045,
+      "hmm_next_hit": 0.235527,
+      "mean_gap": 3.181,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.004364,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.004364,
+          "direction": "down"
+        },
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.205502,
+          "impact": 0.003436,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.351669,
+          "impact": 0.003386,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "44",
+      "rank": 21,
+      "probability": 0.27,
+      "percent": 27.0,
+      "score": 58.46,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.214674,
+      "freq_100": 0.27,
+      "bayes_100": 0.26461,
+      "hazard_geo": 0.239702,
+      "hazard_weibull": 0.190484,
+      "markov_next_hit": 0.229391,
+      "hmm_hot": 0.160207,
+      "hmm_next_hit": 0.254282,
+      "mean_gap": 3.172,
+      "top_shap_feature": "hmm_next_hit",
+      "top_shap_feature_label": "HMM: xác suất về kỳ kế",
+      "shap_impact": 0.001801,
+      "explanations": [
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.254282,
+          "impact": 0.001801,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001705,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.190484,
+          "impact": 0.001601,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "46",
+      "rank": 22,
+      "probability": 0.27,
+      "percent": 27.0,
+      "score": 58.46,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.215502,
+      "freq_100": 0.27,
+      "bayes_100": 0.26461,
+      "hazard_geo": 0.230604,
+      "hazard_weibull": 0.205075,
+      "markov_next_hit": 0.238947,
+      "hmm_hot": 0.135496,
+      "hmm_next_hit": 0.233421,
+      "mean_gap": 3.336,
+      "top_shap_feature": "mean_gap",
+      "top_shap_feature_label": "Độ gan trung bình",
+      "shap_impact": 0.001203,
+      "explanations": [
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.336432,
+          "impact": 0.001203,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.232733,
+          "impact": -0.001074,
+          "direction": "down"
+        },
+        {
+          "feature": "target_dom",
+          "label": "Ngày trong tháng mục tiêu",
+          "value": 0.333333,
+          "impact": -0.001051,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "56",
+      "rank": 23,
+      "probability": 0.27,
+      "percent": 27.0,
+      "score": 58.46,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.363043,
+      "freq_100": 0.27,
+      "bayes_100": 0.26461,
+      "hazard_geo": 0.232521,
+      "hazard_weibull": 0.136914,
+      "markov_next_hit": 0.219539,
+      "hmm_hot": 0.283642,
+      "hmm_next_hit": 0.251036,
+      "mean_gap": 3.301,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.005183,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.283642,
+          "impact": 0.005183,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.241366,
+          "impact": -0.002602,
+          "direction": "down"
+        },
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.251036,
+          "impact": 0.002569,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "67",
+      "rank": 24,
+      "probability": 0.27,
+      "percent": 27.0,
+      "score": 58.46,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.211191,
+      "freq_100": 0.27,
+      "bayes_100": 0.26461,
+      "hazard_geo": 0.234132,
+      "hazard_weibull": 0.224899,
+      "markov_next_hit": 0.23642,
+      "hmm_hot": 0.135501,
+      "hmm_next_hit": 0.236416,
+      "mean_gap": 3.271,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.001954,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001954,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_geo",
+          "label": "Hazard hình học",
+          "value": 0.234132,
+          "impact": -0.001798,
+          "direction": "down"
+        },
+        {
+          "feature": "gap",
+          "label": "Độ gan hiện tại (kỳ chưa về)",
+          "value": 3.0,
+          "impact": -0.00154,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "86",
+      "rank": 25,
+      "probability": 0.27,
+      "percent": 27.0,
+      "score": 58.46,
+      "gap": 6,
+      "count_last_draw": 0,
+      "ewma_20": 0.158649,
+      "freq_100": 0.27,
+      "bayes_100": 0.26461,
+      "hazard_geo": 0.23907,
+      "hazard_weibull": 0.263451,
+      "markov_next_hit": 0.239563,
+      "hmm_hot": 0.110931,
+      "hmm_next_hit": 0.234224,
+      "mean_gap": 3.183,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.002873,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002873,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.153361,
+          "impact": 0.002827,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.158649,
+          "impact": -0.001623,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "92",
+      "rank": 26,
+      "probability": 0.27,
+      "percent": 27.0,
+      "score": 58.46,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.331629,
+      "freq_100": 0.27,
+      "bayes_100": 0.26461,
+      "hazard_geo": 0.247924,
+      "hazard_weibull": 0.23943,
+      "markov_next_hit": 0.238893,
+      "hmm_hot": 0.108834,
+      "hmm_next_hit": 0.250739,
+      "mean_gap": 3.033,
+      "top_shap_feature": "target_dow_cos",
+      "top_shap_feature_label": "Chu kỳ thứ (cos)",
+      "shap_impact": 0.002314,
+      "explanations": [
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": 0.002314,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.177518,
+          "impact": 0.002076,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.305188,
+          "impact": -0.001983,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "16",
+      "rank": 27,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.371488,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.239496,
+      "hazard_weibull": 0.141691,
+      "markov_next_hit": 0.240248,
+      "hmm_hot": 0.336992,
+      "hmm_next_hit": 0.274072,
+      "mean_gap": 3.175,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.004372,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.336992,
+          "impact": 0.004372,
+          "direction": "up"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.094444,
+          "impact": -0.002467,
+          "direction": "down"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.088889,
+          "impact": 0.002306,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "32",
+      "rank": 28,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.437295,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.240659,
+      "hazard_weibull": 0.142488,
+      "markov_next_hit": 0.2377,
+      "hmm_hot": 0.354298,
+      "hmm_next_hit": 0.269086,
+      "mean_gap": 3.155,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.004004,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.354298,
+          "impact": 0.004004,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.142488,
+          "impact": 0.001866,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.275865,
+          "impact": -0.001793,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "39",
+      "rank": 29,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 4,
+      "count_last_draw": 0,
+      "ewma_20": 0.223066,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.232177,
+      "hazard_weibull": 0.235586,
+      "markov_next_hit": 0.23117,
+      "hmm_hot": 0.103046,
+      "hmm_next_hit": 0.237454,
+      "mean_gap": 3.307,
+      "top_shap_feature": "hazard_weibull",
+      "top_shap_feature_label": "Hazard Weibull",
+      "shap_impact": -0.00123,
+      "explanations": [
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.235586,
+          "impact": -0.00123,
+          "direction": "down"
+        },
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.23117,
+          "impact": -0.000938,
+          "direction": "down"
+        },
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.307064,
+          "impact": 0.000845,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "59",
+      "rank": 30,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.303014,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.23937,
+      "hazard_weibull": 0.190188,
+      "markov_next_hit": 0.231342,
+      "hmm_hot": 0.164138,
+      "hmm_next_hit": 0.229504,
+      "mean_gap": 3.178,
+      "top_shap_feature": "target_dow_cos",
+      "top_shap_feature_label": "Chu kỳ thứ (cos)",
+      "shap_impact": -0.001606,
+      "explanations": [
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": -0.001606,
+          "direction": "down"
+        },
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.229504,
+          "impact": 0.001446,
+          "direction": "up"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.256276,
+          "impact": -0.001383,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "64",
+      "rank": 31,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 6,
+      "count_last_draw": 0,
+      "ewma_20": 0.186413,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.246219,
+      "hazard_weibull": 0.271865,
+      "markov_next_hit": 0.252554,
+      "hmm_hot": 0.110547,
+      "hmm_next_hit": 0.233229,
+      "mean_gap": 3.061,
+      "top_shap_feature": "mean_gap",
+      "top_shap_feature_label": "Độ gan trung bình",
+      "shap_impact": 0.001563,
+      "explanations": [
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.061423,
+          "impact": 0.001563,
+          "direction": "up"
+        },
+        {
+          "feature": "target_dom",
+          "label": "Ngày trong tháng mục tiêu",
+          "value": 0.333333,
+          "impact": 0.001508,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.271865,
+          "impact": -0.001458,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "85",
+      "rank": 32,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.239436,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.239742,
+      "hazard_weibull": 0.214118,
+      "markov_next_hit": 0.245513,
+      "hmm_hot": 0.14485,
+      "hmm_next_hit": 0.207743,
+      "mean_gap": 3.171,
+      "top_shap_feature": "hmm_next_hit",
+      "top_shap_feature_label": "HMM: xác suất về kỳ kế",
+      "shap_impact": 0.002389,
+      "explanations": [
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.207743,
+          "impact": 0.002389,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001835,
+          "direction": "down"
+        },
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.245513,
+          "impact": 0.001059,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "88",
+      "rank": 33,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.279845,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.244852,
+      "hazard_weibull": 0.195084,
+      "markov_next_hit": 0.262646,
+      "hmm_hot": 0.159482,
+      "hmm_next_hit": 0.239726,
+      "mean_gap": 3.084,
+      "top_shap_feature": "markov_next_hit",
+      "top_shap_feature_label": "Chuỗi Markov (kỳ kế)",
+      "shap_impact": -0.002727,
+      "explanations": [
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.262646,
+          "impact": -0.002727,
+          "direction": "down"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.293018,
+          "impact": -0.002464,
+          "direction": "down"
+        },
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.084103,
+          "impact": 0.00106,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "89",
+      "rank": 34,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.186303,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.236703,
+      "hazard_weibull": 0.251383,
+      "markov_next_hit": 0.2286,
+      "hmm_hot": 0.118377,
+      "hmm_next_hit": 0.247751,
+      "mean_gap": 3.225,
+      "top_shap_feature": "hmm_next_hit",
+      "top_shap_feature_label": "HMM: xác suất về kỳ kế",
+      "shap_impact": 0.001522,
+      "explanations": [
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.247751,
+          "impact": 0.001522,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_geo",
+          "label": "Hazard hình học",
+          "value": 0.236703,
+          "impact": 0.001451,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.186303,
+          "impact": -0.001376,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "93",
+      "rank": 35,
+      "probability": 0.26,
+      "percent": 26.0,
+      "score": 55.95,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.324984,
+      "freq_100": 0.26,
+      "bayes_100": 0.256276,
+      "hazard_geo": 0.24153,
+      "hazard_weibull": 0.192117,
+      "markov_next_hit": 0.22817,
+      "hmm_hot": 0.166102,
+      "hmm_next_hit": 0.225258,
+      "mean_gap": 3.14,
+      "top_shap_feature": "hmm_next_hit",
+      "top_shap_feature_label": "HMM: xác suất về kỳ kế",
+      "shap_impact": 0.001842,
+      "explanations": [
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.225258,
+          "impact": 0.001842,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.332847,
+          "impact": 0.001533,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.324984,
+          "impact": 0.001428,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "11",
+      "rank": 36,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.176171,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.240739,
+      "hazard_weibull": 0.215104,
+      "markov_next_hit": 0.22985,
+      "hmm_hot": 0.087202,
+      "hmm_next_hit": 0.219791,
+      "mean_gap": 3.154,
+      "top_shap_feature": "ewma_20",
+      "top_shap_feature_label": "EWMA 20 kỳ",
+      "shap_impact": -0.002015,
+      "explanations": [
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.176171,
+          "impact": -0.002015,
+          "direction": "down"
+        },
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.219791,
+          "impact": 0.00195,
+          "direction": "up"
+        },
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": -0.00078,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "12",
+      "rank": 37,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.249184,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.245846,
+      "hazard_weibull": 0.26184,
+      "markov_next_hit": 0.244535,
+      "hmm_hot": 0.111821,
+      "hmm_next_hit": 0.227457,
+      "mean_gap": 3.068,
+      "top_shap_feature": "mean_gap",
+      "top_shap_feature_label": "Độ gan trung bình",
+      "shap_impact": 0.001286,
+      "explanations": [
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.067592,
+          "impact": 0.001286,
+          "direction": "up"
+        },
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": 0.0012,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.296413,
+          "impact": -0.001168,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "17",
+      "rank": 38,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 7,
+      "count_last_draw": 0,
+      "ewma_20": 0.190045,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.231129,
+      "hazard_weibull": 0.262058,
+      "markov_next_hit": 0.234435,
+      "hmm_hot": 0.083196,
+      "hmm_next_hit": 0.223023,
+      "mean_gap": 3.327,
+      "top_shap_feature": "ewma_20",
+      "top_shap_feature_label": "EWMA 20 kỳ",
+      "shap_impact": -0.002068,
+      "explanations": [
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.190045,
+          "impact": -0.002068,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": 0.001734,
+          "direction": "up"
+        },
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.083196,
+          "impact": -0.001477,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "43",
+      "rank": 39,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.28843,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.242733,
+      "hazard_weibull": 0.217075,
+      "markov_next_hit": 0.22159,
+      "hmm_hot": 0.120273,
+      "hmm_next_hit": 0.245702,
+      "mean_gap": 3.12,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.002657,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002657,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_geo",
+          "label": "Hazard hình học",
+          "value": 0.242733,
+          "impact": -0.002263,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_10",
+          "label": "Tần suất 10 kỳ",
+          "value": 0.3,
+          "impact": -0.001694,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "45",
+      "rank": 40,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.155719,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.229902,
+      "hazard_weibull": 0.181727,
+      "markov_next_hit": 0.228023,
+      "hmm_hot": 0.156618,
+      "hmm_next_hit": 0.235436,
+      "mean_gap": 3.35,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": 0.002277,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": 0.002277,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.181727,
+          "impact": 0.001467,
+          "direction": "up"
+        },
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.349688,
+          "impact": 0.001166,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "49",
+      "rank": 41,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.267834,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.246096,
+      "hazard_weibull": 0.237508,
+      "markov_next_hit": 0.248729,
+      "hmm_hot": 0.110168,
+      "hmm_next_hit": 0.259252,
+      "mean_gap": 3.063,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": 0.001734,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": 0.001734,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_10",
+          "label": "Tần suất 10 kỳ",
+          "value": 0.3,
+          "impact": -0.001632,
+          "direction": "down"
+        },
+        {
+          "feature": "target_dom",
+          "label": "Ngày trong tháng mục tiêu",
+          "value": 0.333333,
+          "impact": 0.001347,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "57",
+      "rank": 42,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.17384,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.234709,
+      "hazard_weibull": 0.249095,
+      "markov_next_hit": 0.232597,
+      "hmm_hot": 0.098056,
+      "hmm_next_hit": 0.240284,
+      "mean_gap": 3.261,
+      "top_shap_feature": "tens_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đầu (20 kỳ)",
+      "shap_impact": 0.001994,
+      "explanations": [
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.109259,
+          "impact": 0.001994,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.17384,
+          "impact": -0.001403,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.057495,
+          "impact": -0.00135,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "62",
+      "rank": 43,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.207017,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.248007,
+      "hazard_weibull": 0.264304,
+      "markov_next_hit": 0.24463,
+      "hmm_hot": 0.09361,
+      "hmm_next_hit": 0.25719,
+      "mean_gap": 3.032,
+      "top_shap_feature": "markov_next_hit",
+      "top_shap_feature_label": "Chuỗi Markov (kỳ kế)",
+      "shap_impact": 0.001672,
+      "explanations": [
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.24463,
+          "impact": 0.001672,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.056353,
+          "impact": -0.001511,
+          "direction": "down"
+        },
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.03215,
+          "impact": 0.001507,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "65",
+      "rank": 44,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.236289,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.234709,
+      "hazard_weibull": 0.249095,
+      "markov_next_hit": 0.245504,
+      "hmm_hot": 0.116153,
+      "hmm_next_hit": 0.232505,
+      "mean_gap": 3.261,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": -0.002229,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.249926,
+          "impact": -0.002229,
+          "direction": "down"
+        },
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.245504,
+          "impact": 0.001741,
+          "direction": "up"
+        },
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": 0.000982,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "69",
+      "rank": 45,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.309175,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.22824,
+      "hazard_weibull": 0.180242,
+      "markov_next_hit": 0.238454,
+      "hmm_hot": 0.187301,
+      "hmm_next_hit": 0.245169,
+      "mean_gap": 3.381,
+      "top_shap_feature": "unit_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đuôi (20 kỳ)",
+      "shap_impact": -0.002231,
+      "explanations": [
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.118519,
+          "impact": -0.002231,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_50",
+          "label": "Tần suất 50 kỳ",
+          "value": 0.3,
+          "impact": -0.00166,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_geo",
+          "label": "Hazard hình học",
+          "value": 0.22824,
+          "impact": 0.001504,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "90",
+      "rank": 46,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.12974,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.240945,
+      "hazard_weibull": 0.232085,
+      "markov_next_hit": 0.236393,
+      "hmm_hot": 0.100167,
+      "hmm_next_hit": 0.241389,
+      "mean_gap": 3.15,
+      "top_shap_feature": "ewma_20",
+      "top_shap_feature_label": "EWMA 20 kỳ",
+      "shap_impact": -0.001735,
+      "explanations": [
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.12974,
+          "impact": -0.001735,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001265,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_100",
+          "label": "EWMA 100 kỳ",
+          "value": 0.216203,
+          "impact": 0.000883,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "91",
+      "rank": 47,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 9,
+      "count_last_draw": 0,
+      "ewma_20": 0.194264,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.236695,
+      "hazard_weibull": 0.282732,
+      "markov_next_hit": 0.226877,
+      "hmm_hot": 0.078013,
+      "hmm_next_hit": 0.241762,
+      "mean_gap": 3.225,
+      "top_shap_feature": "ewma_20",
+      "top_shap_feature_label": "EWMA 20 kỳ",
+      "shap_impact": -0.002144,
+      "explanations": [
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.194264,
+          "impact": -0.002144,
+          "direction": "down"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.112963,
+          "impact": -0.001655,
+          "direction": "down"
+        },
+        {
+          "feature": "gap",
+          "label": "Độ gan hiện tại (kỳ chưa về)",
+          "value": 9.0,
+          "impact": -0.00162,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "97",
+      "rank": 48,
+      "probability": 0.25,
+      "percent": 25.0,
+      "score": 53.34,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.267271,
+      "freq_100": 0.25,
+      "bayes_100": 0.247943,
+      "hazard_geo": 0.23945,
+      "hazard_weibull": 0.230509,
+      "markov_next_hit": 0.246959,
+      "hmm_hot": 0.104034,
+      "hmm_next_hit": 0.245166,
+      "mean_gap": 3.176,
+      "top_shap_feature": "target_dow_sin",
+      "top_shap_feature_label": "Chu kỳ thứ (sin)",
+      "shap_impact": -0.001948,
+      "explanations": [
+        {
+          "feature": "target_dow_sin",
+          "label": "Chu kỳ thứ (sin)",
+          "value": -0.433884,
+          "impact": -0.001948,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001932,
+          "direction": "down"
+        },
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.104034,
+          "impact": 0.001731,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "51",
+      "rank": 49,
+      "probability": 0.24,
+      "percent": 24.0,
+      "score": 50.64,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.204239,
+      "freq_100": 0.24,
+      "bayes_100": 0.23961,
+      "hazard_geo": 0.226376,
+      "hazard_weibull": 0.132713,
+      "markov_next_hit": 0.212271,
+      "hmm_hot": 0.217765,
+      "hmm_next_hit": 0.225461,
+      "mean_gap": 3.417,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.002431,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002431,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.220675,
+          "impact": -0.00235,
+          "direction": "down"
+        },
+        {
+          "feature": "mean_gap",
+          "label": "Độ gan trung bình",
+          "value": 3.417438,
+          "impact": 0.001361,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "66",
+      "rank": 50,
+      "probability": 0.24,
+      "percent": 24.0,
+      "score": 50.64,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.262268,
+      "freq_100": 0.24,
+      "bayes_100": 0.23961,
+      "hazard_geo": 0.242194,
+      "hazard_weibull": 0.19271,
+      "markov_next_hit": 0.251794,
+      "hmm_hot": 0.188068,
+      "hmm_next_hit": 0.249338,
+      "mean_gap": 3.129,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.003499,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.003499,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.448198,
+          "impact": -0.00247,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.415453,
+          "impact": 0.001797,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "72",
+      "rank": 51,
+      "probability": 0.24,
+      "percent": 24.0,
+      "score": 50.64,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.141468,
+      "freq_100": 0.24,
+      "bayes_100": 0.23961,
+      "hazard_geo": 0.245266,
+      "hazard_weibull": 0.236634,
+      "markov_next_hit": 0.246902,
+      "hmm_hot": 0.109499,
+      "hmm_next_hit": 0.24253,
+      "mean_gap": 3.077,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": -0.002235,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.294377,
+          "impact": -0.002235,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.141468,
+          "impact": -0.001735,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.236634,
+          "impact": -0.001471,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "76",
+      "rank": 52,
+      "probability": 0.24,
+      "percent": 24.0,
+      "score": 50.64,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.207771,
+      "freq_100": 0.24,
+      "bayes_100": 0.23961,
+      "hazard_geo": 0.246845,
+      "hazard_weibull": 0.196865,
+      "markov_next_hit": 0.241713,
+      "hmm_hot": 0.15799,
+      "hmm_next_hit": 0.229673,
+      "mean_gap": 3.051,
+      "top_shap_feature": "hmm_next_hit",
+      "top_shap_feature_label": "HMM: xác suất về kỳ kế",
+      "shap_impact": 0.002216,
+      "explanations": [
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.229673,
+          "impact": 0.002216,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_geo",
+          "label": "Hazard hình học",
+          "value": 0.246845,
+          "impact": -0.00192,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.196865,
+          "impact": 0.001605,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "77",
+      "rank": 53,
+      "probability": 0.24,
+      "percent": 24.0,
+      "score": 50.64,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.210685,
+      "freq_100": 0.24,
+      "bayes_100": 0.23961,
+      "hazard_geo": 0.232725,
+      "hazard_weibull": 0.18425,
+      "markov_next_hit": 0.218638,
+      "hmm_hot": 0.145489,
+      "hmm_next_hit": 0.226613,
+      "mean_gap": 3.297,
+      "top_shap_feature": "markov_next_hit",
+      "top_shap_feature_label": "Chuỗi Markov (kỳ kế)",
+      "shap_impact": 0.001847,
+      "explanations": [
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.218638,
+          "impact": 0.001847,
+          "direction": "up"
+        },
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.226613,
+          "impact": 0.001709,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.18425,
+          "impact": 0.001008,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "94",
+      "rank": 54,
+      "probability": 0.24,
+      "percent": 24.0,
+      "score": 50.64,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.176052,
+      "freq_100": 0.24,
+      "bayes_100": 0.23961,
+      "hazard_geo": 0.240194,
+      "hazard_weibull": 0.255381,
+      "markov_next_hit": 0.239409,
+      "hmm_hot": 0.115829,
+      "hmm_next_hit": 0.239853,
+      "mean_gap": 3.163,
+      "top_shap_feature": "hazard_weibull",
+      "top_shap_feature_label": "Hazard Weibull",
+      "shap_impact": -0.001727,
+      "explanations": [
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.255381,
+          "impact": -0.001727,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.053973,
+          "impact": -0.001406,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001019,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "95",
+      "rank": 55,
+      "probability": 0.24,
+      "percent": 24.0,
+      "score": 50.64,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.323399,
+      "freq_100": 0.24,
+      "bayes_100": 0.23961,
+      "hazard_geo": 0.241197,
+      "hazard_weibull": 0.19182,
+      "markov_next_hit": 0.260829,
+      "hmm_hot": 0.18354,
+      "hmm_next_hit": 0.249397,
+      "mean_gap": 3.146,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": -0.002183,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.277938,
+          "impact": -0.002183,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001633,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_100",
+          "label": "EWMA 100 kỳ",
+          "value": 0.274932,
+          "impact": 0.001459,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "00",
+      "rank": 56,
+      "probability": 0.23,
+      "percent": 23.0,
+      "score": 47.86,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.263516,
+      "freq_100": 0.23,
+      "bayes_100": 0.231276,
+      "hazard_geo": 0.23933,
+      "hazard_weibull": 0.141577,
+      "markov_next_hit": 0.234848,
+      "hmm_hot": 0.235245,
+      "hmm_next_hit": 0.223257,
+      "mean_gap": 3.178,
+      "top_shap_feature": "hazard_weibull",
+      "top_shap_feature_label": "Hazard Weibull",
+      "shap_impact": 0.001457,
+      "explanations": [
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.141577,
+          "impact": 0.001457,
+          "direction": "up"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.088889,
+          "impact": 0.001281,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.28308,
+          "impact": 0.001181,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "01",
+      "rank": 57,
+      "probability": 0.23,
+      "percent": 23.0,
+      "score": 47.86,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.308017,
+      "freq_100": 0.23,
+      "bayes_100": 0.231276,
+      "hazard_geo": 0.240865,
+      "hazard_weibull": 0.191523,
+      "markov_next_hit": 0.247324,
+      "hmm_hot": 0.157877,
+      "hmm_next_hit": 0.230764,
+      "mean_gap": 3.152,
+      "top_shap_feature": "unit_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đuôi (20 kỳ)",
+      "shap_impact": 0.002648,
+      "explanations": [
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.112963,
+          "impact": 0.002648,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.339021,
+          "impact": 0.001881,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_50",
+          "label": "Tần suất 50 kỳ",
+          "value": 0.34,
+          "impact": -0.001508,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "08",
+      "rank": 58,
+      "probability": 0.23,
+      "percent": 23.0,
+      "score": 47.86,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.33844,
+      "freq_100": 0.23,
+      "bayes_100": 0.231276,
+      "hazard_geo": 0.235051,
+      "hazard_weibull": 0.186328,
+      "markov_next_hit": 0.230712,
+      "hmm_hot": 0.186428,
+      "hmm_next_hit": 0.236285,
+      "mean_gap": 3.254,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.002984,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002984,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_5",
+          "label": "Tần suất 5 kỳ",
+          "value": 0.6,
+          "impact": 0.001752,
+          "direction": "up"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.088889,
+          "impact": 0.001556,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "19",
+      "rank": 59,
+      "probability": 0.23,
+      "percent": 23.0,
+      "score": 47.86,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.383264,
+      "freq_100": 0.23,
+      "bayes_100": 0.231276,
+      "hazard_geo": 0.245889,
+      "hazard_weibull": 0.220193,
+      "markov_next_hit": 0.217967,
+      "hmm_hot": 0.138738,
+      "hmm_next_hit": 0.243508,
+      "mean_gap": 3.067,
+      "top_shap_feature": "unit_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đuôi (20 kỳ)",
+      "shap_impact": -0.001734,
+      "explanations": [
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.118519,
+          "impact": -0.001734,
+          "direction": "down"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.094444,
+          "impact": -0.00159,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001521,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "28",
+      "rank": 60,
+      "probability": 0.23,
+      "percent": 23.0,
+      "score": 47.86,
+      "gap": 14,
+      "count_last_draw": 0,
+      "ewma_20": 0.089666,
+      "freq_100": 0.23,
+      "bayes_100": 0.231276,
+      "hazard_geo": 0.227569,
+      "hazard_weibull": 0.296665,
+      "markov_next_hit": 0.226782,
+      "hmm_hot": 0.119969,
+      "hmm_next_hit": 0.21731,
+      "mean_gap": 3.394,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": 0.003702,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.217443,
+          "impact": 0.003702,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.296665,
+          "impact": -0.003697,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_10",
+          "label": "Tần suất 10 kỳ",
+          "value": 0.0,
+          "impact": -0.002989,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "31",
+      "rank": 61,
+      "probability": 0.23,
+      "percent": 23.0,
+      "score": 47.86,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.305237,
+      "freq_100": 0.23,
+      "bayes_100": 0.231276,
+      "hazard_geo": 0.239742,
+      "hazard_weibull": 0.214118,
+      "markov_next_hit": 0.230511,
+      "hmm_hot": 0.126201,
+      "hmm_next_hit": 0.220068,
+      "mean_gap": 3.171,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.00204,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.00204,
+          "direction": "down"
+        },
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": -0.001752,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_5",
+          "label": "Tần suất 5 kỳ",
+          "value": 0.6,
+          "impact": 0.001325,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "50",
+      "rank": 62,
+      "probability": 0.23,
+      "percent": 23.0,
+      "score": 47.86,
+      "gap": 7,
+      "count_last_draw": 0,
+      "ewma_20": 0.156479,
+      "freq_100": 0.23,
+      "bayes_100": 0.231276,
+      "hazard_geo": 0.229632,
+      "hazard_weibull": 0.260239,
+      "markov_next_hit": 0.221031,
+      "hmm_hot": 0.110163,
+      "hmm_next_hit": 0.230748,
+      "mean_gap": 3.355,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.001571,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.110163,
+          "impact": 0.001571,
+          "direction": "up"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.088889,
+          "impact": 0.001544,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.227663,
+          "impact": 0.001361,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "03",
+      "rank": 63,
+      "probability": 0.22,
+      "percent": 22.0,
+      "score": 45.01,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.137085,
+      "freq_100": 0.22,
+      "bayes_100": 0.222943,
+      "hazard_geo": 0.237036,
+      "hazard_weibull": 0.251764,
+      "markov_next_hit": 0.24225,
+      "hmm_hot": 0.104916,
+      "hmm_next_hit": 0.238745,
+      "mean_gap": 3.219,
+      "top_shap_feature": "unit_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đuôi (20 kỳ)",
+      "shap_impact": 0.003577,
+      "explanations": [
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.107407,
+          "impact": 0.003577,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.135784,
+          "impact": 0.002899,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_geo",
+          "label": "Hazard hình học",
+          "value": 0.237036,
+          "impact": 0.001824,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "23",
+      "rank": 64,
+      "probability": 0.22,
+      "percent": 22.0,
+      "score": 45.01,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.261126,
+      "freq_100": 0.22,
+      "bayes_100": 0.222943,
+      "hazard_geo": 0.240035,
+      "hazard_weibull": 0.190781,
+      "markov_next_hit": 0.240537,
+      "hmm_hot": 0.170394,
+      "hmm_next_hit": 0.231412,
+      "mean_gap": 3.166,
+      "top_shap_feature": "tens_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đầu (20 kỳ)",
+      "shap_impact": -0.002554,
+      "explanations": [
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.077778,
+          "impact": -0.002554,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_50",
+          "label": "Tần suất 50 kỳ",
+          "value": 0.28,
+          "impact": -0.001456,
+          "direction": "down"
+        },
+        {
+          "feature": "hits_last_100",
+          "label": "Số lần về trong 100 kỳ",
+          "value": 22.0,
+          "impact": -0.001276,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "73",
+      "rank": 65,
+      "probability": 0.22,
+      "percent": 22.0,
+      "score": 45.01,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.312017,
+      "freq_100": 0.22,
+      "bayes_100": 0.222943,
+      "hazard_geo": 0.242028,
+      "hazard_weibull": 0.192562,
+      "markov_next_hit": 0.246921,
+      "hmm_hot": 0.191785,
+      "hmm_next_hit": 0.242473,
+      "mean_gap": 3.132,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.002664,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002664,
+          "direction": "down"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.281386,
+          "impact": -0.001357,
+          "direction": "down"
+        },
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": -0.001233,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "81",
+      "rank": 66,
+      "probability": 0.22,
+      "percent": 22.0,
+      "score": 45.01,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.262552,
+      "freq_100": 0.22,
+      "bayes_100": 0.222943,
+      "hazard_geo": 0.241157,
+      "hazard_weibull": 0.14283,
+      "markov_next_hit": 0.25102,
+      "hmm_hot": 0.243369,
+      "hmm_next_hit": 0.250006,
+      "mean_gap": 3.147,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.003091,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.003091,
+          "direction": "down"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.112963,
+          "impact": 0.001718,
+          "direction": "up"
+        },
+        {
+          "feature": "hits_last_100",
+          "label": "Số lần về trong 100 kỳ",
+          "value": 22.0,
+          "impact": -0.001314,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "82",
+      "rank": 67,
+      "probability": 0.22,
+      "percent": 22.0,
+      "score": 45.01,
+      "gap": 4,
+      "count_last_draw": 0,
+      "ewma_20": 0.188868,
+      "freq_100": 0.22,
+      "bayes_100": 0.222943,
+      "hazard_geo": 0.231844,
+      "hazard_weibull": 0.235218,
+      "markov_next_hit": 0.222154,
+      "hmm_hot": 0.100011,
+      "hmm_next_hit": 0.230845,
+      "mean_gap": 3.313,
+      "top_shap_feature": "ewma_count_20",
+      "top_shap_feature_label": "EWMA số lần về (20 kỳ)",
+      "shap_impact": 0.001881,
+      "explanations": [
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.187609,
+          "impact": 0.001881,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_100",
+          "label": "EWMA 100 kỳ",
+          "value": 0.213031,
+          "impact": -0.00182,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": 0.00179,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "09",
+      "rank": 68,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.179116,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.23812,
+      "hazard_weibull": 0.229108,
+      "markov_next_hit": 0.245933,
+      "hmm_hot": 0.100324,
+      "hmm_next_hit": 0.245725,
+      "mean_gap": 3.2,
+      "top_shap_feature": "unit_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đuôi (20 kỳ)",
+      "shap_impact": -0.002801,
+      "explanations": [
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.118519,
+          "impact": -0.002801,
+          "direction": "down"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.21461,
+          "impact": -0.001833,
+          "direction": "down"
+        },
+        {
+          "feature": "hits_last_100",
+          "label": "Số lần về trong 100 kỳ",
+          "value": 21.0,
+          "impact": -0.001476,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "29",
+      "rank": 69,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.284257,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.239702,
+      "hazard_weibull": 0.190484,
+      "markov_next_hit": 0.238351,
+      "hmm_hot": 0.163243,
+      "hmm_next_hit": 0.226822,
+      "mean_gap": 3.172,
+      "top_shap_feature": "tens_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đầu (20 kỳ)",
+      "shap_impact": -0.003499,
+      "explanations": [
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.077778,
+          "impact": -0.003499,
+          "direction": "down"
+        },
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.226822,
+          "impact": 0.003126,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.271704,
+          "impact": 0.002462,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "38",
+      "rank": 70,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.261745,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.247801,
+      "hazard_weibull": 0.14739,
+      "markov_next_hit": 0.249648,
+      "hmm_hot": 0.252711,
+      "hmm_next_hit": 0.223565,
+      "mean_gap": 3.036,
+      "top_shap_feature": "hit_t",
+      "top_shap_feature_label": "Có về trong kỳ hiện tại",
+      "shap_impact": 0.001777,
+      "explanations": [
+        {
+          "feature": "hit_t",
+          "label": "Có về trong kỳ hiện tại",
+          "value": 1.0,
+          "impact": 0.001777,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.420877,
+          "impact": 0.001661,
+          "direction": "up"
+        },
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": -0.001586,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "42",
+      "rank": 71,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.387091,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.241655,
+      "hazard_weibull": 0.143172,
+      "markov_next_hit": 0.235339,
+      "hmm_hot": 0.244319,
+      "hmm_next_hit": 0.254977,
+      "mean_gap": 3.138,
+      "top_shap_feature": "freq_100",
+      "top_shap_feature_label": "Tần suất 100 kỳ",
+      "shap_impact": 0.002824,
+      "explanations": [
+        {
+          "feature": "freq_100",
+          "label": "Tần suất 100 kỳ",
+          "value": 0.21,
+          "impact": 0.002824,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.280008,
+          "impact": -0.00271,
+          "direction": "down"
+        },
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.244319,
+          "impact": 0.002446,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "47",
+      "rank": 72,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 10,
+      "count_last_draw": 0,
+      "ewma_20": 0.097994,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.234238,
+      "hazard_weibull": 0.285645,
+      "markov_next_hit": 0.229497,
+      "hmm_hot": 0.125545,
+      "hmm_next_hit": 0.232241,
+      "mean_gap": 3.269,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.002727,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002727,
+          "direction": "down"
+        },
+        {
+          "feature": "gap",
+          "label": "Độ gan hiện tại (kỳ chưa về)",
+          "value": 10.0,
+          "impact": -0.002219,
+          "direction": "down"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.085185,
+          "impact": 0.001893,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "55",
+      "rank": 73,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 0,
+      "count_last_draw": 2,
+      "ewma_20": 0.336667,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.235012,
+      "hazard_weibull": 0.138619,
+      "markov_next_hit": 0.249098,
+      "hmm_hot": 0.408847,
+      "hmm_next_hit": 0.240361,
+      "mean_gap": 3.255,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.006886,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.408847,
+          "impact": 0.006886,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.003365,
+          "direction": "down"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.109259,
+          "impact": 0.00229,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "60",
+      "rank": 74,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 8,
+      "count_last_draw": 0,
+      "ewma_20": 0.196412,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.235325,
+      "hazard_weibull": 0.274416,
+      "markov_next_hit": 0.238132,
+      "hmm_hot": 0.09728,
+      "hmm_next_hit": 0.237945,
+      "mean_gap": 3.249,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.002273,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.09728,
+          "impact": 0.002273,
+          "direction": "up"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.21461,
+          "impact": -0.002271,
+          "direction": "down"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.112963,
+          "impact": 0.001994,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "61",
+      "rank": 75,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.348888,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.239995,
+      "hazard_weibull": 0.142033,
+      "markov_next_hit": 0.23489,
+      "hmm_hot": 0.256566,
+      "hmm_next_hit": 0.271296,
+      "mean_gap": 3.167,
+      "top_shap_feature": "bayes_100",
+      "top_shap_feature_label": "Bayes làm mượt (100 kỳ)",
+      "shap_impact": -0.002264,
+      "explanations": [
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.21461,
+          "impact": -0.002264,
+          "direction": "down"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.112963,
+          "impact": -0.002111,
+          "direction": "down"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.273093,
+          "impact": -0.001899,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "68",
+      "rank": 76,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 6,
+      "count_last_draw": 0,
+      "ewma_20": 0.232054,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.250209,
+      "hazard_weibull": 0.276546,
+      "markov_next_hit": 0.249696,
+      "hmm_hot": 0.072833,
+      "hmm_next_hit": 0.239105,
+      "mean_gap": 2.997,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.002144,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.072833,
+          "impact": 0.002144,
+          "direction": "up"
+        },
+        {
+          "feature": "hits_last_100",
+          "label": "Số lần về trong 100 kỳ",
+          "value": 21.0,
+          "impact": -0.001595,
+          "direction": "down"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.112963,
+          "impact": 0.001588,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "83",
+      "rank": 77,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 7,
+      "count_last_draw": 0,
+      "ewma_20": 0.212753,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.235452,
+      "hazard_weibull": 0.267303,
+      "markov_next_hit": 0.238256,
+      "hmm_hot": 0.107876,
+      "hmm_next_hit": 0.226925,
+      "mean_gap": 3.247,
+      "top_shap_feature": "hazard_weibull",
+      "top_shap_feature_label": "Hazard Weibull",
+      "shap_impact": -0.002709,
+      "explanations": [
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.267303,
+          "impact": -0.002709,
+          "direction": "down"
+        },
+        {
+          "feature": "freq_20",
+          "label": "Tần suất 20 kỳ",
+          "value": 0.35,
+          "impact": -0.002118,
+          "direction": "down"
+        },
+        {
+          "feature": "target_dom",
+          "label": "Ngày trong tháng mục tiêu",
+          "value": 0.333333,
+          "impact": 0.00188,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "84",
+      "rank": 78,
+      "probability": 0.21,
+      "percent": 21.0,
+      "score": 42.1,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.205595,
+      "freq_100": 0.21,
+      "bayes_100": 0.21461,
+      "hazard_geo": 0.240533,
+      "hazard_weibull": 0.191226,
+      "markov_next_hit": 0.246336,
+      "hmm_hot": 0.156236,
+      "hmm_next_hit": 0.228459,
+      "mean_gap": 3.157,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": 0.002002,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.275172,
+          "impact": 0.002002,
+          "direction": "up"
+        },
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.228459,
+          "impact": 0.001362,
+          "direction": "up"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.088889,
+          "impact": -0.00117,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "20",
+      "rank": 79,
+      "probability": 0.2,
+      "percent": 20.0,
+      "score": 39.14,
+      "gap": 6,
+      "count_last_draw": 0,
+      "ewma_20": 0.190108,
+      "freq_100": 0.2,
+      "bayes_100": 0.206276,
+      "hazard_geo": 0.236743,
+      "hazard_weibull": 0.260704,
+      "markov_next_hit": 0.232114,
+      "hmm_hot": 0.085765,
+      "hmm_next_hit": 0.224603,
+      "mean_gap": 3.224,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": 0.002019,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.258412,
+          "impact": 0.002019,
+          "direction": "up"
+        },
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.085765,
+          "impact": -0.001781,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.04462,
+          "impact": -0.001631,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "41",
+      "rank": 80,
+      "probability": 0.2,
+      "percent": 20.0,
+      "score": 39.14,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.192619,
+      "freq_100": 0.2,
+      "bayes_100": 0.206276,
+      "hazard_geo": 0.24161,
+      "hazard_weibull": 0.232786,
+      "markov_next_hit": 0.237951,
+      "hmm_hot": 0.088865,
+      "hmm_next_hit": 0.220616,
+      "mean_gap": 3.139,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": 0.002812,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.279319,
+          "impact": 0.002812,
+          "direction": "up"
+        },
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.088865,
+          "impact": 0.001697,
+          "direction": "up"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.107407,
+          "impact": 0.001556,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "78",
+      "rank": 81,
+      "probability": 0.2,
+      "percent": 20.0,
+      "score": 39.14,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.271867,
+      "freq_100": 0.2,
+      "bayes_100": 0.206276,
+      "hazard_geo": 0.239164,
+      "hazard_weibull": 0.141464,
+      "markov_next_hit": 0.23919,
+      "hmm_hot": 0.232075,
+      "hmm_next_hit": 0.242793,
+      "mean_gap": 3.181,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.003353,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.003353,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.271867,
+          "impact": -0.001206,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_100",
+          "label": "EWMA 100 kỳ",
+          "value": 0.219317,
+          "impact": -0.001086,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "87",
+      "rank": 82,
+      "probability": 0.2,
+      "percent": 20.0,
+      "score": 39.14,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.170107,
+      "freq_100": 0.2,
+      "bayes_100": 0.206276,
+      "hazard_geo": 0.237123,
+      "hazard_weibull": 0.228056,
+      "markov_next_hit": 0.242558,
+      "hmm_hot": 0.114613,
+      "hmm_next_hit": 0.225085,
+      "mean_gap": 3.217,
+      "top_shap_feature": "freq_20",
+      "top_shap_feature_label": "Tần suất 20 kỳ",
+      "shap_impact": 0.002576,
+      "explanations": [
+        {
+          "feature": "freq_20",
+          "label": "Tần suất 20 kỳ",
+          "value": 0.15,
+          "impact": 0.002576,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001537,
+          "direction": "down"
+        },
+        {
+          "feature": "gap",
+          "label": "Độ gan hiện tại (kỳ chưa về)",
+          "value": 3.0,
+          "impact": -0.001448,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "07",
+      "rank": 83,
+      "probability": 0.19,
+      "percent": 19.0,
+      "score": 36.15,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.246875,
+      "freq_100": 0.19,
+      "bayes_100": 0.197943,
+      "hazard_geo": 0.236752,
+      "hazard_weibull": 0.211161,
+      "markov_next_hit": 0.257747,
+      "hmm_hot": 0.135565,
+      "hmm_next_hit": 0.22509,
+      "mean_gap": 3.224,
+      "top_shap_feature": "markov_next_hit",
+      "top_shap_feature_label": "Chuỗi Markov (kỳ kế)",
+      "shap_impact": -0.002326,
+      "explanations": [
+        {
+          "feature": "markov_next_hit",
+          "label": "Chuỗi Markov (kỳ kế)",
+          "value": 0.257747,
+          "impact": -0.002326,
+          "direction": "down"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.259116,
+          "impact": -0.002141,
+          "direction": "down"
+        },
+        {
+          "feature": "hits_last_100",
+          "label": "Số lần về trong 100 kỳ",
+          "value": 19.0,
+          "impact": -0.001919,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "74",
+      "rank": 84,
+      "probability": 0.19,
+      "percent": 19.0,
+      "score": 36.15,
+      "gap": 1,
+      "count_last_draw": 0,
+      "ewma_20": 0.227647,
+      "freq_100": 0.19,
+      "bayes_100": 0.197943,
+      "hazard_geo": 0.231397,
+      "hazard_weibull": 0.183063,
+      "markov_next_hit": 0.233436,
+      "hmm_hot": 0.160527,
+      "hmm_next_hit": 0.235914,
+      "mean_gap": 3.322,
+      "top_shap_feature": "hits_last_100",
+      "top_shap_feature_label": "Số lần về trong 100 kỳ",
+      "shap_impact": -0.001482,
+      "explanations": [
+        {
+          "feature": "hits_last_100",
+          "label": "Số lần về trong 100 kỳ",
+          "value": 19.0,
+          "impact": -0.001482,
+          "direction": "down"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001453,
+          "direction": "down"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.197943,
+          "impact": -0.001187,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "02",
+      "rank": 85,
+      "probability": 0.18,
+      "percent": 18.0,
+      "score": 33.15,
+      "gap": 13,
+      "count_last_draw": 0,
+      "ewma_20": 0.078415,
+      "freq_100": 0.18,
+      "bayes_100": 0.18961,
+      "hazard_geo": 0.239682,
+      "hazard_weibull": 0.308454,
+      "markov_next_hit": 0.247901,
+      "hmm_hot": 0.101664,
+      "hmm_next_hit": 0.229893,
+      "mean_gap": 3.172,
+      "top_shap_feature": "hazard_weibull",
+      "top_shap_feature_label": "Hazard Weibull",
+      "shap_impact": -0.00836,
+      "explanations": [
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.308454,
+          "impact": -0.00836,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.002619,
+          "impact": -0.003496,
+          "direction": "down"
+        },
+        {
+          "feature": "target_dow_cos",
+          "label": "Chu kỳ thứ (cos)",
+          "value": -0.900969,
+          "impact": -0.002323,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "05",
+      "rank": 86,
+      "probability": 0.18,
+      "percent": 18.0,
+      "score": 33.15,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.279505,
+      "freq_100": 0.18,
+      "bayes_100": 0.18961,
+      "hazard_geo": 0.233849,
+      "hazard_weibull": 0.137823,
+      "markov_next_hit": 0.239656,
+      "hmm_hot": 0.228657,
+      "hmm_next_hit": 0.232798,
+      "mean_gap": 3.276,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": -0.002999,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002999,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.137823,
+          "impact": 0.002793,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.247081,
+          "impact": -0.001957,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "13",
+      "rank": 87,
+      "probability": 0.18,
+      "percent": 18.0,
+      "score": 33.15,
+      "gap": 12,
+      "count_last_draw": 0,
+      "ewma_20": 0.078898,
+      "freq_100": 0.18,
+      "bayes_100": 0.18961,
+      "hazard_geo": 0.236646,
+      "hazard_weibull": 0.299538,
+      "markov_next_hit": 0.247256,
+      "hmm_hot": 0.123654,
+      "hmm_next_hit": 0.252876,
+      "mean_gap": 3.226,
+      "top_shap_feature": "hazard_weibull",
+      "top_shap_feature_label": "Hazard Weibull",
+      "shap_impact": -0.002778,
+      "explanations": [
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.299538,
+          "impact": -0.002778,
+          "direction": "down"
+        },
+        {
+          "feature": "unit_freq_20",
+          "label": "Tần suất nhóm đuôi (20 kỳ)",
+          "value": 0.107407,
+          "impact": 0.002526,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_10",
+          "label": "Tần suất 10 kỳ",
+          "value": 0.0,
+          "impact": -0.002337,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "21",
+      "rank": 88,
+      "probability": 0.18,
+      "percent": 18.0,
+      "score": 33.15,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.18226,
+      "freq_100": 0.18,
+      "bayes_100": 0.18961,
+      "hazard_geo": 0.23468,
+      "hazard_weibull": 0.138391,
+      "markov_next_hit": 0.237386,
+      "hmm_hot": 0.213195,
+      "hmm_next_hit": 0.247838,
+      "mean_gap": 3.261,
+      "top_shap_feature": "hit_t",
+      "top_shap_feature_label": "Có về trong kỳ hiện tại",
+      "shap_impact": 0.001596,
+      "explanations": [
+        {
+          "feature": "hit_t",
+          "label": "Có về trong kỳ hiện tại",
+          "value": 1.0,
+          "impact": 0.001596,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.001532,
+          "direction": "down"
+        },
+        {
+          "feature": "hmm_next_hit",
+          "label": "HMM: xác suất về kỳ kế",
+          "value": 0.247838,
+          "impact": 0.001356,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "27",
+      "rank": 89,
+      "probability": 0.18,
+      "percent": 18.0,
+      "score": 33.15,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.171258,
+      "freq_100": 0.18,
+      "bayes_100": 0.18961,
+      "hazard_geo": 0.23293,
+      "hazard_weibull": 0.207378,
+      "markov_next_hit": 0.221017,
+      "hmm_hot": 0.127325,
+      "hmm_next_hit": 0.224911,
+      "mean_gap": 3.293,
+      "top_shap_feature": "ewma_count_20",
+      "top_shap_feature_label": "EWMA số lần về (20 kỳ)",
+      "shap_impact": 0.003601,
+      "explanations": [
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.174069,
+          "impact": 0.003601,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_100",
+          "label": "EWMA 100 kỳ",
+          "value": 0.166996,
+          "impact": -0.00337,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_20",
+          "label": "EWMA 20 kỳ",
+          "value": 0.171258,
+          "impact": 0.001499,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "30",
+      "rank": 90,
+      "probability": 0.18,
+      "percent": 18.0,
+      "score": 33.15,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.318158,
+      "freq_100": 0.18,
+      "bayes_100": 0.18961,
+      "hazard_geo": 0.234348,
+      "hazard_weibull": 0.138164,
+      "markov_next_hit": 0.240566,
+      "hmm_hot": 0.249993,
+      "hmm_next_hit": 0.240777,
+      "mean_gap": 3.267,
+      "top_shap_feature": "hmm_hot",
+      "top_shap_feature_label": "HMM: xác suất trạng thái nóng",
+      "shap_impact": 0.001653,
+      "explanations": [
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.249993,
+          "impact": 0.001653,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.353161,
+          "impact": -0.001504,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.413583,
+          "impact": 0.001469,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "98",
+      "rank": 91,
+      "probability": 0.18,
+      "percent": 18.0,
+      "score": 33.15,
+      "gap": 2,
+      "count_last_draw": 0,
+      "ewma_20": 0.175891,
+      "freq_100": 0.18,
+      "bayes_100": 0.18961,
+      "hazard_geo": 0.230438,
+      "hazard_weibull": 0.204911,
+      "markov_next_hit": 0.233424,
+      "hmm_hot": 0.117266,
+      "hmm_next_hit": 0.224145,
+      "mean_gap": 3.34,
+      "top_shap_feature": "ewma_count_20",
+      "top_shap_feature_label": "EWMA số lần về (20 kỳ)",
+      "shap_impact": 0.003736,
+      "explanations": [
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.177145,
+          "impact": 0.003736,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_20",
+          "label": "Tần suất 20 kỳ",
+          "value": 0.15,
+          "impact": 0.00166,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_100",
+          "label": "EWMA 100 kỳ",
+          "value": 0.178713,
+          "impact": -0.001338,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "10",
+      "rank": 92,
+      "probability": 0.17,
+      "percent": 17.0,
+      "score": 30.15,
+      "gap": 11,
+      "count_last_draw": 0,
+      "ewma_20": 0.061377,
+      "freq_100": 0.17,
+      "bayes_100": 0.181276,
+      "hazard_geo": 0.244261,
+      "hazard_weibull": 0.304213,
+      "markov_next_hit": 0.24202,
+      "hmm_hot": 0.113639,
+      "hmm_next_hit": 0.243035,
+      "mean_gap": 3.094,
+      "top_shap_feature": "completed_gaps",
+      "top_shap_feature_label": "Số chu kỳ gan đã hoàn tất",
+      "shap_impact": 0.003487,
+      "explanations": [
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.288928,
+          "impact": 0.003487,
+          "direction": "up"
+        },
+        {
+          "feature": "gap",
+          "label": "Độ gan hiện tại (kỳ chưa về)",
+          "value": 11.0,
+          "impact": 0.002761,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.304213,
+          "impact": -0.002227,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "36",
+      "rank": 93,
+      "probability": 0.17,
+      "percent": 17.0,
+      "score": 30.15,
+      "gap": 3,
+      "count_last_draw": 0,
+      "ewma_20": 0.200579,
+      "freq_100": 0.17,
+      "bayes_100": 0.181276,
+      "hazard_geo": 0.242441,
+      "hazard_weibull": 0.233661,
+      "markov_next_hit": 0.244964,
+      "hmm_hot": 0.114558,
+      "hmm_next_hit": 0.241751,
+      "mean_gap": 3.125,
+      "top_shap_feature": "ewma_count_20",
+      "top_shap_feature_label": "EWMA số lần về (20 kỳ)",
+      "shap_impact": 0.001663,
+      "explanations": [
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.200555,
+          "impact": 0.001663,
+          "direction": "up"
+        },
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.114558,
+          "impact": 0.001446,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_100",
+          "label": "Tần suất 100 kỳ",
+          "value": 0.17,
+          "impact": 0.001176,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "54",
+      "rank": 94,
+      "probability": 0.17,
+      "percent": 17.0,
+      "score": 30.15,
+      "gap": 5,
+      "count_last_draw": 0,
+      "ewma_20": 0.220104,
+      "freq_100": 0.17,
+      "bayes_100": 0.181276,
+      "hazard_geo": 0.245679,
+      "hazard_weibull": 0.26165,
+      "markov_next_hit": 0.24151,
+      "hmm_hot": 0.097057,
+      "hmm_next_hit": 0.225711,
+      "mean_gap": 3.07,
+      "top_shap_feature": "tens_freq_20",
+      "top_shap_feature_label": "Tần suất nhóm đầu (20 kỳ)",
+      "shap_impact": 0.002523,
+      "explanations": [
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.109259,
+          "impact": 0.002523,
+          "direction": "up"
+        },
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": -0.002339,
+          "direction": "down"
+        },
+        {
+          "feature": "bayes_100",
+          "label": "Bayes làm mượt (100 kỳ)",
+          "value": 0.181276,
+          "impact": -0.002063,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "15",
+      "rank": 95,
+      "probability": 0.16,
+      "percent": 16.0,
+      "score": 27.18,
+      "gap": 7,
+      "count_last_draw": 0,
+      "ewma_20": 0.139925,
+      "freq_100": 0.16,
+      "bayes_100": 0.172943,
+      "hazard_geo": 0.232459,
+      "hazard_weibull": 0.263673,
+      "markov_next_hit": 0.2366,
+      "hmm_hot": 0.103169,
+      "hmm_next_hit": 0.221539,
+      "mean_gap": 3.302,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": 0.004748,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": 0.004748,
+          "direction": "up"
+        },
+        {
+          "feature": "ewma_count_20",
+          "label": "EWMA số lần về (20 kỳ)",
+          "value": 0.147321,
+          "impact": 0.002942,
+          "direction": "up"
+        },
+        {
+          "feature": "hazard_geo",
+          "label": "Hazard hình học",
+          "value": 0.232459,
+          "impact": 0.001741,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "18",
+      "rank": 96,
+      "probability": 0.16,
+      "percent": 16.0,
+      "score": 27.18,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.309239,
+      "freq_100": 0.16,
+      "bayes_100": 0.172943,
+      "hazard_geo": 0.233683,
+      "hazard_weibull": 0.137709,
+      "markov_next_hit": 0.244816,
+      "hmm_hot": 0.253755,
+      "hmm_next_hit": 0.233623,
+      "mean_gap": 3.279,
+      "top_shap_feature": "ewma_5",
+      "top_shap_feature_label": "EWMA 5 kỳ",
+      "shap_impact": 0.003645,
+      "explanations": [
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.585815,
+          "impact": 0.003645,
+          "direction": "up"
+        },
+        {
+          "feature": "hmm_hot",
+          "label": "HMM: xác suất trạng thái nóng",
+          "value": 0.253755,
+          "impact": 0.002686,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_100",
+          "label": "Tần suất 100 kỳ",
+          "value": 0.16,
+          "impact": 0.002607,
+          "direction": "up"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "22",
+      "rank": 97,
+      "probability": 0.16,
+      "percent": 16.0,
+      "score": 27.18,
+      "gap": 4,
+      "count_last_draw": 0,
+      "ewma_20": 0.085557,
+      "freq_100": 0.16,
+      "bayes_100": 0.172943,
+      "hazard_geo": 0.244974,
+      "hazard_weibull": 0.249721,
+      "markov_next_hit": 0.233058,
+      "hmm_hot": 0.075322,
+      "hmm_next_hit": 0.238717,
+      "mean_gap": 3.082,
+      "top_shap_feature": "freq_20",
+      "top_shap_feature_label": "Tần suất 20 kỳ",
+      "shap_impact": -0.002446,
+      "explanations": [
+        {
+          "feature": "freq_20",
+          "label": "Tần suất 20 kỳ",
+          "value": 0.1,
+          "impact": -0.002446,
+          "direction": "down"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.077778,
+          "impact": -0.002043,
+          "direction": "down"
+        },
+        {
+          "feature": "ewma_100",
+          "label": "EWMA 100 kỳ",
+          "value": 0.136904,
+          "impact": -0.001905,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "25",
+      "rank": 98,
+      "probability": 0.16,
+      "percent": 16.0,
+      "score": 27.18,
+      "gap": 15,
+      "count_last_draw": 0,
+      "ewma_20": 0.073224,
+      "freq_100": 0.16,
+      "bayes_100": 0.172943,
+      "hazard_geo": 0.240428,
+      "hazard_weibull": 0.318446,
+      "markov_next_hit": 0.237397,
+      "hmm_hot": 0.097745,
+      "hmm_next_hit": 0.239083,
+      "mean_gap": 3.159,
+      "top_shap_feature": "ewma_5",
+      "top_shap_feature_label": "EWMA 5 kỳ",
+      "shap_impact": -0.004873,
+      "explanations": [
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.000997,
+          "impact": -0.004873,
+          "direction": "down"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.077778,
+          "impact": -0.004815,
+          "direction": "down"
+        },
+        {
+          "feature": "hazard_weibull",
+          "label": "Hazard Weibull",
+          "value": 0.318446,
+          "impact": -0.003995,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "58",
+      "rank": 99,
+      "probability": 0.15,
+      "percent": 15.0,
+      "score": 24.27,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.238022,
+      "freq_100": 0.15,
+      "bayes_100": 0.16461,
+      "hazard_geo": 0.230528,
+      "hazard_weibull": 0.13555,
+      "markov_next_hit": 0.255402,
+      "hmm_hot": 0.266145,
+      "hmm_next_hit": 0.253013,
+      "mean_gap": 3.338,
+      "top_shap_feature": "target_month",
+      "top_shap_feature_label": "Tháng của kỳ mục tiêu",
+      "shap_impact": 0.003459,
+      "explanations": [
+        {
+          "feature": "target_month",
+          "label": "Tháng của kỳ mục tiêu",
+          "value": 1.0,
+          "impact": 0.003459,
+          "direction": "up"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.109259,
+          "impact": 0.002749,
+          "direction": "up"
+        },
+        {
+          "feature": "completed_gaps",
+          "label": "Số chu kỳ gan đã hoàn tất",
+          "value": 7.232733,
+          "impact": -0.00274,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    },
+    {
+      "num": "80",
+      "rank": 100,
+      "probability": 0.12,
+      "percent": 12.0,
+      "score": 16.06,
+      "gap": 0,
+      "count_last_draw": 1,
+      "ewma_20": 0.208237,
+      "freq_100": 0.12,
+      "bayes_100": 0.13961,
+      "hazard_geo": 0.234016,
+      "hazard_weibull": 0.137937,
+      "markov_next_hit": 0.250873,
+      "hmm_hot": 0.338401,
+      "hmm_next_hit": 0.252205,
+      "mean_gap": 3.273,
+      "top_shap_feature": "ewma_5",
+      "top_shap_feature_label": "EWMA 5 kỳ",
+      "shap_impact": 0.004617,
+      "explanations": [
+        {
+          "feature": "ewma_5",
+          "label": "EWMA 5 kỳ",
+          "value": 0.434684,
+          "impact": 0.004617,
+          "direction": "up"
+        },
+        {
+          "feature": "freq_20",
+          "label": "Tần suất 20 kỳ",
+          "value": 0.15,
+          "impact": 0.003258,
+          "direction": "up"
+        },
+        {
+          "feature": "tens_freq_20",
+          "label": "Tần suất nhóm đầu (20 kỳ)",
+          "value": 0.088889,
+          "impact": -0.002864,
+          "direction": "down"
+        }
+      ],
+      "is_top10": false
+    }
+  ]
+}
