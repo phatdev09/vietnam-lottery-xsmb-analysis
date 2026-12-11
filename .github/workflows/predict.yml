@@ -1,0 +1,222 @@
+name: XSMB predictions
+
+on:
+  schedule:
+    # Every hour at :17. Most runs exit in seconds when the upstream ETag is
+    # unchanged; the full model only runs when new, fresh data is available.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Chạy pipeline dù ETag không đổi"
+        type: boolean
+        default: false
+
+concurrency:
+  group: xsmb-predict
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  XSMB_DATA_URL: ${{ vars.XSMB_DATA_URL || 'https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb.csv' }}
+  XSMB_TIMEZONE: ${{ vars.XSMB_TIMEZONE || 'Asia/Ho_Chi_Minh' }}
+  XSMB_DRAW_CUTOFF_HOUR: ${{ vars.XSMB_DRAW_CUTOFF_HOUR || '18' }}
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-optional.txt
+
+      - name: Check upstream ETag and data freshness
+        id: upstream
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          state_file=".github/state/xsmb_upstream_etag.txt"
+          mkdir -p .github/state
+          current=""
+          if [ -f "$state_file" ]; then
+            current="$(tr -d '[:space:]\"' < "$state_file")"
+          fi
+          etag="$(curl -fsSIL --retry 3 --max-time 30 "$XSMB_DATA_URL" \
+            | tr -d '\r' \
+            | awk -F': ' 'tolower($1) == "etag" { print $2; exit }' \
+            || true)"
+          etag="${etag//\"/}"
+
+          if [ -z "$etag" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Không lấy được ETag; bỏ qua lần này."
+            exit 0
+          fi
+
+          missing_payload="false"
+          if [ ! -s docs/predictions_next.json ]; then
+            missing_payload="true"
+          fi
+          if [ "$current" = "$etag" ] && [ "$FORCE" != "true" ] && [ "$missing_payload" = "false" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "ETag không đổi: $etag"
+            exit 0
+          fi
+
+          # Download once and validate the newest draw before installing ML deps.
+          csv_path="$RUNNER_TEMP/xsmb_upstream.csv"
+          curl -fsSL --retry 3 --max-time 60 "$XSMB_DATA_URL" -o "$csv_path"
+          if ! python - "$csv_path" <<'PY'
+          import csv
+          import os
+          import sys
+          from datetime import date
+
+          from backend_engine.freshness import StaleDataError, validate_data_freshness
+
+          with open(sys.argv[1], newline="", encoding="utf-8") as handle:
+              rows = [row for row in csv.reader(handle) if row and row[0].strip()]
+
+          if len(rows) < 2:
+              raise SystemExit("CSV không có dữ liệu.")
+
+          try:
+              newest = date.fromisoformat(rows[-1][0].strip()[:10])
+          except ValueError as exc:
+              raise SystemExit(f"Không đọc được ngày mới nhất: {exc}") from exc
+
+          try:
+              validate_data_freshness(
+                  newest,
+                  timezone_name=os.environ.get("XSMB_TIMEZONE", "Asia/Ho_Chi_Minh"),
+                  cutoff_hour=int(os.environ.get("XSMB_DRAW_CUTOFF_HOUR", "18")),
+              )
+          except StaleDataError as exc:
+              print(f"Dữ liệu chưa đủ mới: {exc}")
+              raise SystemExit(1) from exc
+
+          print(f"Kỳ mới nhất: {newest.isoformat()} – hợp lệ.")
+          PY
+          then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Dữ liệu chưa đủ mới; sẽ thử lại ở lần chạy sau."
+            exit 0
+          fi
+
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          echo "etag=$etag" >> "$GITHUB_OUTPUT"
+          echo "Dữ liệu mới và hợp lệ: $etag"
+
+      - name: Install dependencies
+        if: steps.upstream.outputs.run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-optional.txt
+
+
+      - name: Run the pipeline
+        id: pipeline
+        if: steps.upstream.outputs.run == 'true'
+        env:
+          XSMB_MAX_HISTORY_DRAWS: "5000"
+          XSMB_EVAL_DRAWS: "300"
+          XSMB_RETRAIN_EVERY: "100"
+          XSMB_MIN_TRAIN_DRAWS: "800"
+          XSMB_MIN_EVAL_DRAWS: "100"
+          XSMB_UPLOAD_URL: ${{ vars.XSMB_UPLOAD_URL }}
+          XSMB_UPLOAD_TOKEN: ${{ secrets.XSMB_UPLOAD_TOKEN }}
+        run: |
+          set +e
+          python -m backend_engine.pipeline --publish-dir docs --require-fresh
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 2 ]; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            echo "Dữ liệu vừa trở nên cũ hoặc chưa đủ mới; bỏ qua lần này."
+            exit 0
+          fi
+          exit "$code"
+
+      - name: Update Android bundled fallback
+        if: steps.upstream.outputs.run == 'true' && steps.pipeline.outputs.stale != 'true'
+        run: |
+          cp docs/predictions_next.json android_app/app/src/main/assets/predictions_next.json
+
+      - name: Show headline metrics
+        if: steps.upstream.outputs.run == 'true' && steps.pipeline.outputs.stale != 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path("docs/predictions_next.json").read_text(encoding="utf-8"))
+          rows = payload["predictions"]
+          print("based_on:", payload["based_on_draw_date"], "target:", payload["target_draw_date"])
+          print("top5:", ", ".join(f'{r["num"]} ({r["percent"]:.2f}%)' for r in rows[:5]))
+          metrics = payload.get("metrics", {})
+          holdout = metrics.get("ensembles", {}).get("calibrated_holdout", {})
+          baseline = metrics.get("baseline_holdout", {})
+          print("holdout logloss:", holdout.get("logloss"), "baseline:", baseline.get("logloss"))
+          print("holdout brier:", holdout.get("brier"), "baseline:", baseline.get("brier"))
+          PY
+
+      - name: Upload workflow artifact
+        if: steps.upstream.outputs.run == 'true' && steps.pipeline.outputs.stale != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: predictions-next
+          path: |
+            docs/predictions_next.json
+            android_app/app/src/main/assets/predictions_next.json
+            backend_engine/artifacts/predictions_next.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish latest release asset
+        if: steps.upstream.outputs.run == 'true' && steps.pipeline.outputs.stale != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view predictions >/dev/null 2>&1; then
+            gh release create predictions \
+              --title "XSMB predictions (latest)" \
+              --notes "Tệp dự đoán thống kê mới nhất. Không đảm bảo kết quả xổ số." \
+              docs/predictions_next.json
+          else
+            gh release upload predictions docs/predictions_next.json --clobber
+          fi
+
+      - name: Commit updated JSON
+        if: steps.upstream.outputs.run == 'true' && steps.pipeline.outputs.stale != 'true'
+        env:
+          UPSTREAM_ETAG: ${{ steps.upstream.outputs.etag }}
+        run: |
+          printf '%s\n' "$UPSTREAM_ETAG" > .github/state/xsmb_upstream_etag.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            docs/predictions_next.json \
+            android_app/app/src/main/assets/predictions_next.json \
+            .github/state/xsmb_upstream_etag.txt
+          if git diff --cached --quiet; then
+            echo "No prediction change to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): update XSMB predictions $(date -u +%F)"
+          set -e
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
