@@ -364,6 +364,11 @@ class Database:
         return written
 
     def save_prediction(self, payload: dict[str, Any], model_version: str) -> int:
+        """Store one forecast per target draw: a re-run replaces the earlier one."""
+        self.connection.execute(
+            "DELETE FROM predictions WHERE target_draw_date = ?",
+            (payload.get("target_draw_date", ""),),
+        )
         cursor = self.connection.execute(
             "INSERT INTO predictions(based_on_draw_date, target_draw_date, generated_at, "
             "model_version, payload_json) VALUES(?, ?, ?, ?, ?)",
