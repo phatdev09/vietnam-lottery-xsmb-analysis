@@ -2,9 +2,9 @@ name: XSMB predictions
 
 on:
   schedule:
-    # Every hour at :17. Most runs exit in seconds when the upstream ETag is
-    # unchanged; the full model only runs when new, fresh data is available.
-    - cron: "17 * * * *"
+    # Once a day at 19:30 Vietnam time (12:30 UTC), after the evening draw.
+    # Runs exit early when the upstream ETag is unchanged.
+    - cron: "30 12 * * *"
   workflow_dispatch:
     inputs:
       force:
