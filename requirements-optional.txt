@@ -1,0 +1,14 @@
+# Optional accelerators. The engine runs with NumPy alone; these are used when
+# importable and the backend used is reported in predictions_next.json.
+#
+# PyTorch is intentionally NOT listed here because CPU wheels use a separate
+# index. Install it with:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu \
+#       --extra-index-url https://pypi.org/simple
+pyarrow>=17.0
+scikit-learn>=1.4
+xgboost>=2.1
+lightgbm>=4.5
+# SHAP is not required: explanations use a fast occlusion approximation.
+# Install the `shap` package only if you want to experiment with exact
+# explainers in your own notebooks; the engine never imports it.
